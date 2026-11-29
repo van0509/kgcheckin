@@ -2,7 +2,13 @@ name: 签到
 on:
   workflow_dispatch:
   schedule:
+    # 主时间：17:10 UTC（北京 01:10）
     - cron: '10 17 * * *'
+    # 备用时间：09:10 UTC（北京 17:10），与主时间相隔 8 小时。
+    # GitHub 的 schedule 队列存在数小时级延迟甚至丢槽，两个 slot 互为兜底；
+    # 同一天重复执行时：听歌任务输出「今日已领取」，VIP 领取遇到
+    # error_code 30002 时输出「今天次数已用光」并提前 break，不会重复领取。
+    - cron: '10 9 * * *'
 permissions:
   contents: read
   actions: write
